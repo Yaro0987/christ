@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Carlos — Christmas Shop</title>
+  <meta name="description" content="Login to your Carlos account to manage orders, wishlist, and checkout.">
+  <meta name="theme-color" content="#B11226">
+  <link rel="icon" type="image/png" href="../imgs/general/carlos.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--red:#B11226;--black:#1C1C1C;--cream:#FAF7F2;--line:#ece7e2;--max:1200px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0} body{font-family:'DM Sans',Arial,sans-serif;color:var(--black);background:#fff;line-height:1.6} img{display:block;max-width:100%} a{color:inherit;text-decoration:none}
+    .container{width:min(1200px,calc(100% - 64px));margin:0 auto}
+    .topbar{background:var(--black);color:#fff;font-size:12px;padding:10px 0}.topbar .container,.header .container{display:flex;align-items:center;justify-content:space-between;gap:20px}.topbar a{color:#ddd;margin-left:16px}
+    .header{position:sticky;top:0;z-index:120;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.05)}.header .container{min-height:78px}
+    .brand{display:flex;align-items:center;gap:12px}.brand img{height:46px}.brand-name{font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:600}
+    .nav-links{display:flex;gap:24px;list-style:none;font-size:14px;color:#333}.nav-links a:hover{color:var(--red)}
+    .nav-actions{display:flex;gap:10px}.icon-btn{width:42px;height:42px;border:1px solid #e6e1dc;background:#fff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#222;position:relative}.icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8}
+    .breadcrumb{padding:22px 0 10px;font-size:13px;color:#777}.breadcrumb a:hover{color:var(--red)}.breadcrumb span{margin:0 8px;color:#bbb}
+    .auth-wrap{padding:26px 0 60px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+    .auth-card{border:1px solid var(--line);background:#fff;padding:34px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--red);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}.eyebrow::before{content:'';width:28px;height:1px;background:var(--red)}
+    h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,4vw,44px);line-height:1.15;font-weight:600;margin-bottom:10px}
+    .lead{color:#666;font-size:15px;line-height:1.8;margin-bottom:22px}
+    .form{display:grid;gap:14px}
+    .form label{display:grid;gap:8px;font-size:13px;font-weight:600;color:#333}
+    .form input{padding:14px 16px;border:1px solid #ddd;font:inherit;font-size:14px;outline:none;width:100%}.form input:focus{border-color:var(--red)}
+    .row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;color:#666}
+    .row a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;font-size:13px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:.25s ease}
+    .btn-primary{background:var(--red);color:#fff;width:100%}.btn-primary:hover{background:#951022}
+    .btn-outline{background:#fff;color:#1c1c1c;border-color:#d8d2cc}
+    .side{background:var(--cream);border:1px solid #efe8e2;padding:34px;display:flex;flex-direction:column;justify-content:center}
+    .side h2{font-family:'Playfair Display',Georgia,serif;font-size:32px;margin-bottom:12px;font-weight:600}
+    .side p{color:#666;line-height:1.9;margin-bottom:16px}
+    .side ul{list-style:none;display:grid;gap:10px;margin-bottom:22px}
+    .side li{padding-left:18px;position:relative;color:#555;font-size:14px}
+    .side li::before{content:'•';position:absolute;left:0;color:var(--red);font-weight:700}
+    .footer{background:#181818;color:#d8d8d8;padding:40px 0 0;margin-top:30px}.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:34px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.1)}.footer-brand img{height:54px;margin-bottom:16px}.footer h4{color:#fff;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:16px;font-weight:600}.footer ul{list-style:none}.footer li{margin-bottom:10px}.footer a:hover{color:#fff}.footer p{font-size:14px;line-height:1.8;color:#bfbfbf}.footer-bottom{padding:18px 0 28px;font-size:13px;color:#999;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(16px);background:#1f1f1f;color:#fff;padding:12px 18px;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.2);z-index:500;opacity:0;pointer-events:none;transition:all .25s ease}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media (max-width:900px){.auth-wrap{grid-template-columns:1fr}.footer-grid{grid-template-columns:repeat(2,1fr)}} 
+    @media (max-width:680px){.container{width:calc(100% - 40px)}.nav-links{display:none}.brand img{height:40px}.brand-name{font-size:24px}.auth-card,.side{padding:24px}.footer-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><div>Free delivery on holiday orders over $50</div><div><a href="register.html">Sign up</a><a href="../contact.html">Help</a></div></div></div>
+  <header class="header">
+    <div class="container">
+      <a class="brand" href="../index.html"><img src="../imgs/general/carlos.png" alt="Carlos logo"><span class="brand-name">Carlos</span></a>
+      <nav aria-label="Primary"><ul class="nav-links"><li><a href="../index.html">Home</a></li><li><a href="../shop.html">Shop</a></li><li><a href="../about.html">Our Story</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+      <div class="nav-actions">
+        <a class="icon-btn" href="login.html" aria-label="Account"><svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></a>
+        <a class="icon-btn" href="../cart.html" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 5h2l2.1 9.2a1 1 0 0 0 1 .8h7.9a1 1 0 0 0 1-.7L19 8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span>/</span><span aria-current="page">Login</span></div>
+    <div class="auth-wrap">
+      <section class="auth-card">
+        <span class="eyebrow">Welcome back</span>
+        <h1>Login to your account</h1>
+        <p class="lead">Sign in to access your dashboard, manage orders, and checkout faster.</p>
+        <form class="form" id="loginForm">
+          <label>Email address<input type="email" id="email" required placeholder="you@example.com" value="demo@carlos.com"></label>
+          <label>Password<input type="password" id="password" required placeholder="Enter your password" value="demo1234"></label>
+          <div class="row"><label style="display:flex;gap:8px;align-items:center;font-weight:500;"><input type="checkbox" checked style="width:auto"> Remember me</label><a href="#" onclick="event.preventDefault();showToast('Password reset demo: please contact support.');">Forgot password?</a></div>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <p style="margin-top:18px;font-size:14px;color:#666;">Don't have an account? <a href="register.html" style="color:var(--red);text-decoration:underline;">Create one</a></p>
+      </section>
+      <aside class="side">
+        <span class="eyebrow">Your Carlos account</span>
+        <h2>Shop faster this Christmas.</h2>
+        <p>Create or log in to your account to enjoy a smoother holiday shopping experience.</p>
+        <ul>
+          <li>Track and manage your orders</li>
+          <li>Save favorites to your wishlist</li>
+          <li>Checkout quickly with your details</li>
+          <li>Access your personal dashboard</li>
+        </ul>
+        <a class="btn btn-outline" href="register.html" style="width:fit-content;">Create an account</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><img src="../imgs/general/carlos.png" alt="Carlos logo"><p>Timeless Christmas pieces for a home full of warmth. Curated with care, delivered with joy.</p></div>
+        <div><h4>Shop</h4><ul><li><a href="../shop.html">All Products</a></li><li><a href="../cart.html">Cart</a></li><li><a href="../wishlist.html">Wishlist</a></li></ul></div>
+        <div><h4>Company</h4><ul><li><a href="../about.html">Our Story</a></li><li><a href="../shipping.html">Shipping & Delivery</a></li><li><a href="../contact.html">Contact Us</a></li></ul></div>
+        <div><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="register.html">Sign Up</a></li><li><a href="../user/index.html">My Dashboard</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Carlos. All rights reserved.</span><span>Secure checkout • Quality gifts • Holiday-ready</span></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast"></div>
+  <script>
+    function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__t);window.__t=setTimeout(()=>t.classList.remove('show'),2200);}
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const name = email ? email.split('@')[0].replace(/[._-]/g,' ').replace(/\b\w/g,c=>c.toUpperCase()) : 'Carlos Customer';
+      localStorage.setItem('carlos_user', JSON.stringify({name:name, email:email, loggedIn:true}));
+      showToast('Login successful. Redirecting to your dashboard...');
+      setTimeout(function(){ window.location.href = '../user/index.html'; }, 700);
+    });
+  </script>
+</body>
+</html>

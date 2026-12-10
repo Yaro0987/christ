@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment | Carlos — Christmas Shop</title>
+  <meta name="description" content="Complete your Carlos order payment securely with Paystack.">
+  <meta name="theme-color" content="#B11226">
+  <link rel="icon" type="image/png" href="../imgs/general/carlos.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <style>
+    :root{--red:#B11226;--black:#1C1C1C;--cream:#FAF7F2;--line:#ece7e2}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0} body{font-family:'DM Sans',Arial,sans-serif;color:var(--black);background:#fbf9f7;line-height:1.6} img{display:block;max-width:100%} a{color:inherit;text-decoration:none}
+    .container{width:min(1200px,calc(100% - 64px));margin:0 auto}
+    .topbar{background:var(--black);color:#fff;font-size:12px;padding:10px 0}.topbar .container,.header .container{display:flex;align-items:center;justify-content:space-between;gap:20px}.topbar a{color:#ddd;margin-left:16px}
+    .header{position:sticky;top:0;z-index:120;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.05)}.header .container{min-height:78px}
+    .brand{display:flex;align-items:center;gap:12px}.brand img{height:46px}.brand-name{font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:600}
+    .nav-links{display:flex;gap:24px;list-style:none;font-size:14px;color:#333}.nav-links a:hover{color:var(--red)}
+    .nav-actions{display:flex;gap:10px}.icon-btn{width:42px;height:42px;border:1px solid #e6e1dc;background:#fff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#222}.icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8}
+    .breadcrumb{padding:22px 0 10px;font-size:13px;color:#777}.breadcrumb a:hover{color:var(--red)}.breadcrumb span{margin:0 8px;color:#bbb}
+    .page-hero{padding:20px 0 8px}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--red);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}.eyebrow::before{content:'';width:28px;height:1px;background:var(--red)}
+    h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,4vw,46px);line-height:1.15;font-weight:600;margin-bottom:10px}.lead{color:#666;font-size:15px;line-height:1.8;max-width:760px}
+    .layout{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;padding:26px 0 60px;align-items:start}
+    .panel{background:#fff;border:1px solid var(--line)}.panel-head{padding:18px 22px;border-bottom:1px solid var(--line)}.panel-head h2{font-size:17px;font-weight:600}.panel-body{padding:22px}
+    .pay-card{border:1px solid #e8dede;background:#fffafa;padding:20px;margin-bottom:18px}
+    .pay-card h3{font-size:18px;margin-bottom:6px;font-weight:600}.pay-card p{font-size:14px;color:#666;line-height:1.8}
+    .field{display:grid;gap:8px;margin-bottom:14px}.field label{font-size:13px;font-weight:600;color:#333}
+    .field input{padding:14px 16px;border:1px solid #ddd;font:inherit;font-size:14px;outline:none;width:100%;background:#fff}.field input:focus{border-color:var(--red)}
+    .summary-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;font-size:14px;color:#555}
+    .summary-row.total{border-top:1px solid var(--line);margin-top:8px;padding-top:16px;font-size:20px;font-weight:600;color:#1c1c1c}
+    .order-item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f0ece8;font-size:14px}.order-item:last-child{border-bottom:none}
+    .order-item span{color:#666}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 24px;font-size:13px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:.25s ease;width:100%}
+    .btn-primary{background:var(--red);color:#fff}.btn-primary:hover{background:#951022}
+    .btn-outline{background:#fff;color:#1c1c1c;border-color:#d8d2cc;margin-top:10px}
+    .note{padding:14px 16px;background:var(--cream);font-size:13px;color:#666;line-height:1.75;margin-top:16px}
+    .secure{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:#777;line-height:1.7;margin-top:14px}
+    .secure svg{width:18px;height:18px;stroke:var(--red);fill:none;stroke-width:1.8;flex-shrink:0;margin-top:1px}
+    .footer{background:#181818;color:#d8d8d8;padding:40px 0 0;margin-top:20px}.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:34px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.1)}.footer-brand img{height:54px;margin-bottom:16px}.footer h4{color:#fff;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:16px;font-weight:600}.footer ul{list-style:none}.footer li{margin-bottom:10px}.footer a:hover{color:#fff}.footer p{font-size:14px;line-height:1.8;color:#bfbfbf}.footer-bottom{padding:18px 0 28px;font-size:13px;color:#999;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(16px);background:#1f1f1f;color:#fff;padding:12px 18px;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.2);z-index:500;opacity:0;pointer-events:none;transition:all .25s ease;max-width:min(560px,calc(100vw - 40px));text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media (max-width:980px){.layout{grid-template-columns:1fr}.footer-grid{grid-template-columns:repeat(2,1fr)}} 
+    @media (max-width:680px){.container{width:calc(100% - 40px)}.nav-links{display:none}.brand img{height:40px}.brand-name{font-size:24px}.footer-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><div>Secure payment powered by Paystack</div><div><a href="checkout.html">Back to checkout</a></div></div></div>
+  <header class="header">
+    <div class="container">
+      <a class="brand" href="../index.html"><img src="../imgs/general/carlos.png" alt="Carlos logo"><span class="brand-name">Carlos</span></a>
+      <nav aria-label="Primary"><ul class="nav-links"><li><a href="../index.html">Home</a></li><li><a href="../shop.html">Shop</a></li><li><a href="../cart.html">Cart</a></li><li><a href="../user/index.html">Account</a></li></ul></nav>
+      <div class="nav-actions">
+        <a class="icon-btn" href="login.html" aria-label="Account"><svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="../cart.html">Cart</a><span>/</span><a href="checkout.html">Checkout</a><span>/</span><span aria-current="page">Payment</span></div>
+    <div class="page-hero">
+      <span class="eyebrow">Payment</span>
+      <h1>Complete your payment</h1>
+      <p class="lead">Pay securely with Paystack to confirm your Carlos order.</p>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <div class="panel-head"><h2>Paystack Payment</h2></div>
+        <div class="panel-body">
+          <div class="pay-card">
+            <h3>Secure Paystack Checkout</h3>
+            <p>You’ll complete this payment using Paystack. Make sure your Paystack public key is set below (use your own test/live public key).</p>
+          </div>
+
+          <div class="field">
+            <label for="paystackKey">Paystack Public Key</label>
+            <input type="text" id="paystackKey" placeholder="pk_test_xxxxxxxxxxxxxxxxxxxxx" value="pk_test_replace_with_your_paystack_public_key">
+          </div>
+          <div class="field">
+            <label for="payEmail">Email address</label>
+            <input type="email" id="payEmail" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="payAmount">Amount</label>
+            <input type="text" id="payAmount" readonly>
+          </div>
+
+          <button class="btn btn-primary" id="payBtn" type="button">Pay with Paystack</button>
+          <a class="btn btn-outline" href="checkout.html">Back to Checkout</a>
+
+          <div class="secure">
+            <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+            <span>Payments are handled by Paystack. For live use, replace the test public key with your real Paystack public key.</span>
+          </div>
+          <div class="note" id="payNote">Note: This page is wired for Paystack Inline. Add your Paystack public key to complete a real transaction.</div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div class="panel-head"><h2>Order Summary</h2></div>
+        <div class="panel-body">
+          <div id="orderMeta" style="font-size:13px;color:#666;line-height:1.8;margin-bottom:14px;"></div>
+          <div id="orderItems"></div>
+          <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:8px;">
+            <div class="summary-row"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+            <div class="summary-row"><span>Shipping</span><span id="shipping">$0.00</span></div>
+            <div class="summary-row"><span>Tax</span><span id="tax">$0.00</span></div>
+            <div class="summary-row total"><span>Total</span><span id="total">$0.00</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><img src="../imgs/general/carlos.png" alt="Carlos logo"><p>Timeless Christmas pieces for a home full of warmth.</p></div><div><h4>Shop</h4><ul><li><a href="../shop.html">All Products</a></li><li><a href="../cart.html">Cart</a></li></ul></div><div><h4>Company</h4><ul><li><a href="../about.html">Our Story</a></li><li><a href="../contact.html">Contact</a></li></ul></div><div><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="../user/index.html">Dashboard</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 Carlos. All rights reserved.</span><span>Secure checkout • Quality gifts • Holiday-ready</span></div></div></footer>
+  <div class="toast" id="toast"></div>
+  <script>
+    function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__t);window.__t=setTimeout(()=>t.classList.remove('show'),2600);} 
+    function load(key){try{return JSON.parse(localStorage.getItem(key))||null}catch(e){return null}}
+    function loadArr(key){try{return JSON.parse(localStorage.getItem(key))||[]}catch(e){return []}}
+    function money(n,currency){ if(currency==='NGN') return '₦'+Number(n||0).toLocaleString(); return '$'+Number(n||0).toFixed(2); }
+    function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    const order = load('carlos_checkout_order');
+    if(!order){
+      document.getElementById('orderItems').innerHTML = '<div style="color:#666;">No pending checkout order found. <a href="checkout.html" style="color:var(--red);text-decoration:underline;">Go to checkout</a></div>';
+      document.getElementById('payBtn').disabled = true;
+    } else {
+      const currency = order.currency || 'USD';
+      document.getElementById('orderMeta').innerHTML = '<strong>Order:</strong> ' + esc(order.id) + '<br><strong>Name:</strong> ' + esc((order.customer.firstName||'') + ' ' + (order.customer.lastName||'')) + '<br><strong>Email:</strong> ' + esc(order.customer.email||'') + '<br><strong>Phone:</strong> ' + esc(order.customer.phone||'');
+      document.getElementById('orderItems').innerHTML = (order.items||[]).map(item=>`<div class="order-item"><div>${esc(item.name||'Item')} <span>x${Number(item.qty||1)}</span></div><strong>${esc(money(Number(item.price||0)*Number(item.qty||1), item.currency||currency))}</strong></div>`).join('');
+      document.getElementById('subtotal').textContent = money(order.subtotal, currency);
+      document.getElementById('shipping').textContent = order.shipping===0 ? 'Free' : money(order.shipping, currency);
+      document.getElementById('tax').textContent = money(order.tax, currency);
+      document.getElementById('total').textContent = money(order.total, currency);
+      document.getElementById('payEmail').value = order.customer.email || '';
+      document.getElementById('payAmount').value = money(order.total, currency);
+
+      document.getElementById('payBtn').addEventListener('click', function(){
+        const key = document.getElementById('paystackKey').value.trim();
+        const email = document.getElementById('payEmail').value.trim();
+        if(!key || key.indexOf('pk_') !== 0){ showToast('Please enter a valid Paystack public key.'); return; }
+        if(!email){ showToast('Please enter your email address.'); return; }
+        if(typeof PaystackPop === 'undefined'){ showToast('Paystack could not load. Check your internet connection.'); return; }
+
+        // Paystack amount is in kobo for NGN; for other currencies use the smallest unit where supported.
+        const amountMinor = Math.round(Number(order.total || 0) * 100);
+        const handler = PaystackPop.setup({
+          key: key,
+          email: email,
+          amount: amountMinor,
+          currency: (currency === 'NGN' ? 'NGN' : 'USD'),
+          ref: order.id + '-' + Math.floor((Math.random() * 1000000) + 1),
+          metadata: {
+            custom_fields: [
+              {display_name: "Customer Name", variable_name: "customer_name", value: ((order.customer.firstName||'') + ' ' + (order.customer.lastName||'')).trim()},
+              {display_name: "Order ID", variable_name: "order_id", value: order.id}
+            ]
+          },
+          callback: function(response){
+            order.status = 'Paid';
+            order.paymentReference = response.reference;
+            order.paidAt = new Date().toISOString();
+            const orders = loadArr('carlos_orders');
+            orders.unshift(order);
+            localStorage.setItem('carlos_orders', JSON.stringify(orders));
+            localStorage.removeItem('carlos_cart');
+            localStorage.removeItem('carlos_checkout_order');
+            showToast('Payment successful! Redirecting...');
+            setTimeout(function(){ window.location.href = '../user/orders.html?paid=1'; }, 900);
+          },
+          onClose: function(){
+            showToast('Payment window closed. You can try again.');
+          }
+        });
+        handler.openIframe();
+      });
+    }
+  </script>
+</body>
+</html>
