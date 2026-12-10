@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Your Wishlist | Carlos — Christmas Shop</title>
+  <meta name="description" content="View your saved favorites at Carlos Christmas Shop.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#B11226">
+  <link rel="icon" type="image/png" href="imgs/general/carlos.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--red:#B11226;--black:#1C1C1C;--white:#FFF;--cream:#FAF7F2;--line:#ece7e2;--max:1200px;--transition:.25s ease}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'DM Sans',Arial,sans-serif;color:var(--black);background:#fff;line-height:1.6}
+    img{display:block;max-width:100%} a{color:inherit;text-decoration:none}
+    .container{width:calc(100% - 40px);max-width:var(--max);margin:0 auto}
+    .topbar{background:var(--black);color:#fff;font-size:12px;letter-spacing:.4px;padding:10px 0}
+    .topbar .container,.header .container{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .topbar a{color:#ddd;margin-left:16px}
+    .header{position:sticky;top:0;z-index:120;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.05)}
+    .header .container{min-height:78px}
+    .brand{display:flex;align-items:center;gap:12px}.brand img{height:46px;width:auto}
+    .brand-name{font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:600}
+    .nav-links{display:flex;gap:24px;list-style:none;font-size:14px;color:#333}.nav-links a:hover{color:var(--red)}
+    .nav-actions{display:flex;gap:10px;align-items:center}
+    .icon-btn{width:42px;height:42px;border:1px solid #e6e1dc;background:#fff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative;color:#222}
+    .icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .badge-count{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;line-height:18px;text-align:center;font-weight:600}
+    .page-hero{padding:38px 0 10px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--red);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+    .eyebrow::before{content:'';width:28px;height:1px;background:var(--red)}
+    h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,4vw,46px);line-height:1.15;font-weight:600;margin-bottom:10px}
+    .lead{color:#666;font-size:15px;max-width:680px}
+    .toolbar{display:flex;justify-content:space-between;gap:16px;align-items:center;margin:22px 0 18px;flex-wrap:wrap}
+    .toolbar .count{font-size:14px;color:#666}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;font-size:13px;font-weight:600;letter-spacing:.4px;border:1px solid transparent;cursor:pointer;transition:all var(--transition)}
+    .btn-primary{background:var(--red);color:#fff}.btn-primary:hover{background:#951022}
+    .btn-outline{background:#fff;color:#1c1c1c;border-color:#d8d2cc}.btn-outline:hover{border-color:#1c1c1c}
+    .wish-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding-bottom:50px}
+    .wish-card{display:grid;grid-template-columns:180px 1fr;border:1px solid var(--line);background:#fff;min-height:220px}
+    .wish-media{background:#f6f4f2;border-right:1px solid var(--line)}
+    .wish-media a,.wish-media img{display:block;width:100%;height:100%}
+    .wish-media img{object-fit:cover;min-height:220px}
+    .wish-body{padding:20px;display:flex;flex-direction:column}
+    .item-cat{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+    .item-name{font-size:20px;font-weight:500;margin-bottom:8px;line-height:1.35;font-family:'Playfair Display',Georgia,serif}
+    .item-name a:hover{color:var(--red)}
+    .price{color:var(--red);font-weight:600;font-size:16px;margin-bottom:10px}
+    .meta{font-size:13px;color:#666;line-height:1.75;margin-bottom:14px}
+    .meta strong{color:#333;font-weight:500}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+    .actions .btn{padding:11px 16px}
+    .link-btn{background:none;border:none;padding:0;font:inherit;font-size:13px;color:#666;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+    .link-btn:hover{color:var(--red)}
+    .empty{padding:50px 20px;text-align:center;color:#666;border:1px solid var(--line);margin-bottom:50px}
+    .empty h3{font-family:'Playfair Display',Georgia,serif;font-size:28px;color:#1c1c1c;margin-bottom:8px}
+    .empty p{margin-bottom:18px}
+    .footer{background:#181818;color:#d8d8d8;padding:56px 0 0;margin-top:20px}
+    .footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:34px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .footer-brand img{height:54px;margin-bottom:16px}
+    .footer h4{color:#fff;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:16px;font-weight:600}
+    .footer ul{list-style:none}.footer li{margin-bottom:10px}.footer a:hover{color:#fff}
+    .footer p{font-size:14px;line-height:1.8;color:#bfbfbf}
+    .footer-bottom{padding:18px 0 28px;font-size:13px;color:#999;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(16px);background:#1f1f1f;color:#fff;padding:12px 18px;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.2);z-index:500;opacity:0;pointer-events:none;transition:all .25s ease;max-width:min(560px,calc(100vw - 40px));text-align:center}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media (max-width:980px){.wish-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:680px){.container{width:calc(100% - 32px)}.nav-links{display:none}.brand img{height:40px}.brand-name{font-size:24px}.wish-card{grid-template-columns:110px 1fr}.wish-media img{min-height:100%}.wish-body{padding:14px}.item-name{font-size:17px}.footer-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><div>Free delivery on holiday orders over $50</div><div><a href="index.html#products">Shop</a><a href="cart.html">Cart</a></div></div></div>
+  <header class="header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="imgs/general/carlos.png" alt="Carlos logo"><span class="brand-name">Carlos</span></a>
+      <nav aria-label="Primary"><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="index.html#products">Shop</a></li><li><a href="wishlist.html" aria-current="page">Wishlist</a></li><li><a href="cart.html">Cart</a></li></ul></nav>
+      <div class="nav-actions">
+        <a class="icon-btn" href="wishlist.html" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.35-10.2-8.7C.33 9.96 1.1 7.1 3.34 5.34A5.4 5.4 0 0 1 12 6.24a5.4 5.4 0 0 1 8.66-.9c2.24 1.76 3.01 4.62 1.54 6.96C19.5 16.65 12 21 12 21z"/></svg><span class="badge-count" id="wishCount">0</span></a>
+        <a class="icon-btn" href="cart.html" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 5h2l2.1 9.2a1 1 0 0 0 1 .8h7.9a1 1 0 0 0 1-.7L19 8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg><span class="badge-count" id="cartCount">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-hero">
+      <span class="eyebrow">Saved favorites</span>
+      <h1>Your Wishlist</h1>
+      <p class="lead">Keep track of the Christmas pieces you love. Review details, move items to your cart, and come back when you're ready.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="count"><strong id="itemCount">0</strong> saved item(s)</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-outline" id="addAllBtn" type="button">Add all to cart</button>
+        <button class="btn btn-outline" id="clearWishBtn" type="button">Clear wishlist</button>
+      </div>
+    </div>
+
+    <div id="wishMount"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><img src="imgs/general/carlos.png" alt="Carlos logo"><p>Elegant Christmas gifts, décor, and festive essentials curated to make every celebration feel special.</p></div>
+        <div><h4>Shop</h4><ul><li><a href="index.html#products">All Products</a></li><li><a href="index.html#bestsellers">Best Sellers</a></li><li><a href="index.html#gifts">Gift Ideas</a></li></ul></div>
+        <div><h4>Account</h4><ul><li><a href="cart.html">Cart</a></li><li><a href="wishlist.html">Wishlist</a></li><li><a href="index.html#newsletter">Newsletter</a></li></ul></div>
+        <div><h4>Contact</h4><p>hello@carlos.com<br>+1 (555) 012-3456<br><br>Mon – Sat, 9:00 AM – 6:00 PM</p></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Carlos. All rights reserved.</span><span>Secure checkout • Quality gifts • Holiday-ready</span></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function(){
+      const CART_KEY='carlos_cart';
+      const WISH_KEY='carlos_wishlist';
+      function load(key){ try { return JSON.parse(localStorage.getItem(key)) || []; } catch(e){ return []; } }
+      function save(key,val){ localStorage.setItem(key, JSON.stringify(val)); }
+      function money(n,currency){ if(currency==='NGN') return '₦'+Number(n||0).toLocaleString(); return '$'+Number(n||0).toFixed(2); }
+      function getCart(){ return load(CART_KEY); }
+      function setCart(v){ save(CART_KEY,v); render(); updateBadges(); }
+      function getWish(){ return load(WISH_KEY); }
+      function setWish(v){ save(WISH_KEY,v); render(); updateBadges(); }
+      function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+      function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(window.__t); window.__t=setTimeout(()=>t.classList.remove('show'),2200); }
+      function updateBadges(){
+        const cart=getCart(); const wish=getWish();
+        document.getElementById('cartCount').textContent = cart.reduce((s,i)=>s+(Number(i.qty)||0),0);
+        document.getElementById('wishCount').textContent = wish.length;
+      }
+
+      function ensureSeed(products){
+        let cart=getCart();
+        let wish=getWish();
+        const byId={}; products.forEach(p=>byId[p.id]=p);
+        if(!cart.length){
+          const picks = ['classic-red-bauble-set','winter-pine-candle','signature-gift-box'].map(id=>byId[id]).filter(Boolean);
+          const fallback = products.filter(p=>p.image).slice(0,3);
+          const use = picks.length ? picks : fallback;
+          cart = use.map((p,i)=>({id:p.id,name:p.name,price:Number(p.price||0),currency:p.currency||'USD',image:p.image,qty:i===1?2:1,category:p.category||''}));
+          save(CART_KEY, cart);
+        }
+        if(!wish.length){
+          const picks = ['velvet-gift-wrap-kit','festive-wreath','gold-star-ornament'].map(id=>byId[id]).filter(Boolean);
+          const fallback = products.filter(p=>p.image).slice(3,7);
+          const use = picks.length ? picks : fallback;
+          wish = use.map(p=>({id:p.id,name:p.name,price:Number(p.price||0),currency:p.currency||'USD',image:p.image,priceDisplay:p.priceDisplay||'',category:p.category||'',rating:p.rating||'',reviews:p.reviews||''}));
+          save(WISH_KEY, wish);
+        }
+      }
+
+      function render(){
+        const wish=getWish();
+        const mount=document.getElementById('wishMount');
+        document.getElementById('itemCount').textContent = wish.length;
+        if(!wish.length){
+          mount.innerHTML = '<div class="empty"><h3>Your wishlist is empty</h3><p>Save your favorite Christmas items here so you can find them later.</p><a class="btn btn-primary" href="index.html#products">Browse Products</a></div>';
+          updateBadges();
+          return;
+        }
+        mount.innerHTML = '<div class="wish-grid">' + wish.map((item, idx) => {
+          const img = item.image || 'imgs/products/photo-1512474932049-78ac69ede12c-w800.jpg';
+          const href = item.id ? ('product.html?id=' + encodeURIComponent(item.id)) : 'index.html#products';
+          const price = item.priceDisplay || money(item.price, item.currency);
+          const sku = item.id ? 'CAR-' + String(item.id).replace(/[^a-z0-9]/gi,'').slice(0,8).toUpperCase() : 'N/A';
+          return `<article class="wish-card">
+            <div class="wish-media"><a href="${href}"><img src="${esc(img)}" alt="${esc(item.name)}"></a></div>
+            <div class="wish-body">
+              <div class="item-cat">${esc(item.category || 'Saved item')}</div>
+              <h2 class="item-name"><a href="${href}">${esc(item.name)}</a></h2>
+              <div class="price">${esc(price)}</div>
+              <div class="meta">
+                <div><strong>SKU:</strong> ${esc(sku)}</div>
+                <div><strong>Availability:</strong> In stock</div>
+                <div><strong>Details:</strong> ${esc(item.category ? ('A curated ' + item.category.toLowerCase() + ' pick from Carlos.') : 'A curated Carlos holiday pick.')}</div>
+              </div>
+              <div class="actions">
+                <button class="btn btn-primary" type="button" data-add="${idx}">Add to Cart</button>
+                <a class="btn btn-outline" href="${href}">View Details</a>
+                <button class="link-btn" type="button" data-remove="${idx}">Remove</button>
+              </div>
+            </div>
+          </article>`;
+        }).join('') + '</div>';
+
+        mount.querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click', ()=>{
+          const i=Number(btn.getAttribute('data-remove')); const wish=getWish(); const name=wish[i] && wish[i].name; wish.splice(i,1); setWish(wish); toast('Removed: ' + (name||'Item'));
+        }));
+        mount.querySelectorAll('[data-add]').forEach(btn=>btn.addEventListener('click', ()=>{
+          const i=Number(btn.getAttribute('data-add')); const wish=getWish(); const item=wish[i]; if(!item) return;
+          const cart=getCart();
+          const found = cart.find(c=>c.id===item.id || c.name===item.name);
+          if(found) found.qty += 1;
+          else cart.push({id:item.id,name:item.name,price:Number(item.price||0),currency:item.currency||'USD',image:item.image,qty:1,category:item.category||'',priceDisplay:item.priceDisplay||''});
+          setCart(cart);
+          toast('Added to cart: ' + item.name);
+        }));
+        updateBadges();
+      }
+
+      document.getElementById('clearWishBtn').addEventListener('click', ()=>{ setWish([]); toast('Wishlist cleared.'); });
+      document.getElementById('addAllBtn').addEventListener('click', ()=>{
+        const wish=getWish();
+        if(!wish.length){ toast('Your wishlist is empty.'); return; }
+        const cart=getCart();
+        wish.forEach(item=>{
+          const found = cart.find(c=>c.id===item.id || c.name===item.name);
+          if(found) found.qty += 1;
+          else cart.push({id:item.id,name:item.name,price:Number(item.price||0),currency:item.currency||'USD',image:item.image,qty:1,category:item.category||'',priceDisplay:item.priceDisplay||''});
+        });
+        setCart(cart);
+        toast('All wishlist items added to cart.');
+      });
+
+      async function init(){
+        updateBadges();
+        try {
+          const res = await fetch('products.json', {cache:'no-store'});
+          if(res.ok){ const db = await res.json(); ensureSeed(Array.isArray(db.products)?db.products:[]); }
+        } catch(e) {}
+        render();
+      }
+      init();
+    })();
+  </script>
+</body>
+</html>
